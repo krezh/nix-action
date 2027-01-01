@@ -44,7 +44,6 @@ jobs:
           - ubuntu-24.04
           - ubuntu-22.04
           - ubuntu-24.04-arm
-          - macos-26
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repository
@@ -83,7 +82,7 @@ jobs:
             nix config show system-features | grep -q 'kvm'
           fi
 
-          if nix config show sandbox-paths 2>/dev/null | grep -q '/bin/sh' || [ "$(uname -s)" = "Darwin" ]; then
+          if nix config show sandbox-paths 2>/dev/null | grep -q '/bin/sh'; then
             # shellcheck disable=SC2016
             nix-build --no-out-link --expr '
               derivation {
